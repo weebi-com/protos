@@ -94,11 +94,9 @@ service FenceService {
   rpc readAllBoutiques(weebi.common.empty.Empty) returns (ReadAllBoutiquesResponse);
    
   /// scans all firm's devices, disregarding user rights
-  /// used both in : 
-    /// weebi_app signups to REQUIRE that user pushes device data
-    /// weebi_app device linking to PREVENT user from pushing data, pulling only
-  // will be false by default, which is safer since it avoids corrupting data when linking new device that potentially weebi_app with different data
-  // == isOneDevice at least
+  /// Without deviceId: true if any active device exists (legacy clients).
+  /// With deviceId: true if another active device was enrolled earlier than
+  /// that device (second+ till should pull; the first enrolled till pushes).
   rpc isADeviceInChain(ReadDevicesRequest) returns (IsADeviceInChainResponse);
   
   /// return only device visible according to user rights
@@ -190,6 +188,8 @@ message ReadAllBoutiquesResponse {
 
 message ReadDevicesRequest {
   string chainId = 1;
+  /// When set on isADeviceInChain, compares enrollment order for this device.
+  optional string deviceId = 2 [json_name = 'deviceId'];
 }
 
 message IsADeviceInChainResponse {
