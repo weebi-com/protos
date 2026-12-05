@@ -3575,6 +3575,7 @@ Health check response with service versions
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | chainId | [string](#string) |  |  |
+| deviceId | [string](#string) | optional | When set on isADeviceInChain, compares enrollment order for this device. |
 
 
 
@@ -3770,7 +3771,7 @@ boutiques &amp; users
 | deleteOneBoutique | [BoutiqueRequest](#weebi-fence-service-BoutiqueRequest) | [.google.retail.common.StatusResponse](#google-retail-common-StatusResponse) | soft delete - marks boutique as deleted |
 | restoreOneBoutique | [BoutiqueRequest](#weebi-fence-service-BoutiqueRequest) | [.google.retail.common.StatusResponse](#google-retail-common-StatusResponse) | restore a soft-deleted boutique |
 | readAllBoutiques | [.weebi.common.empty.Empty](#weebi-common-empty-Empty) | [ReadAllBoutiquesResponse](#weebi-fence-service-ReadAllBoutiquesResponse) | returns all active boutiques across all chains (filters out deleted ones) |
-| isADeviceInChain | [ReadDevicesRequest](#weebi-fence-service-ReadDevicesRequest) | [IsADeviceInChainResponse](#weebi-fence-service-IsADeviceInChainResponse) | scans all firm&#39;s devices, disregarding user rights / used both in : / weebi_app signups to REQUIRE that user pushes device data / weebi_app device linking to PREVENT user from pushing data, pulling only will be false by default, which is safer since it avoids corrupting data when linking new device that potentially weebi_app with different data == isOneDevice at least |
+| isADeviceInChain | [ReadDevicesRequest](#weebi-fence-service-ReadDevicesRequest) | [IsADeviceInChainResponse](#weebi-fence-service-IsADeviceInChainResponse) | scans all firm&#39;s devices, disregarding user rights / Without deviceId: true if any active device exists (legacy clients). / With deviceId: true if another active device was enrolled earlier than / that device (second&#43; till should pull; the first enrolled till pushes). |
 | readDevices | [ReadDevicesRequest](#weebi-fence-service-ReadDevicesRequest) | [.weebi.device.Devices](#weebi-device-Devices) | return only device visible according to user rights |
 | generateCodeForPairingDevice | [.weebi.common.chained_ids.ChainIdAndboutiqueId](#weebi-common-chained_ids-ChainIdAndboutiqueId) | [CodeForPairingDevice](#weebi-fence-service-CodeForPairingDevice) | device enrolment follows a different process than user enrolment / generateCodeForPairingDevice is called by web app, it includes chainId and boutiqueId / A device belongs to a boutique TODO rename this create |
 | readOnePendingDevice | [ReadDeviceBtqRequest](#weebi-fence-service-ReadDeviceBtqRequest) | [.weebi.device.Device](#weebi-device-Device) | webapp listens to deviceStream awaiting PoS app to createDevice by typing the code |
