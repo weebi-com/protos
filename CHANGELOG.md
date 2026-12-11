@@ -1,5 +1,9 @@
 # changelog
 
+## 1.5.4 - december 2026
+
+- `BusinessRules.isAccountingCodeSelectionEnabled`: optional; when true, checkout shows the ticket accounting code (hidden by default). The chart of accounts is separate; SYSCOHADA is the first one offered.
+
 ## 1.5.2 - december 2026
 
 - `ReadDevicesRequest.deviceId`: optional; `isADeviceInChain` with it means an earlier active device exists

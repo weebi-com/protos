@@ -121,5 +121,9 @@ message BusinessRules {
 
     // OHADA: when true, show VAT selection on tickets (hidden by default for OHADA countries)
     bool isVatSelectionEnabled = 4 [json_name = 'isVatSelectionEnabled'];
+
+    // when true, show the ticket accounting code on checkout (hidden by default).
+    // The chart of accounts is not fixed here; SYSCOHADA is the first one offered.
+    bool isAccountingCodeSelectionEnabled = 5 [json_name = 'isAccountingCodeSelectionEnabled'];
   }
   
