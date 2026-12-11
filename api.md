@@ -2706,6 +2706,7 @@ declared here to avoid circular dependency with boutique.proto
 | isRecentTicketEditEnabled | [bool](#bool) |  | allow recent ticket edit in the chain when true |
 | recentTicketEditWindowMinutes | [int32](#int32) |  | e.g. 5 minutes |
 | isVatSelectionEnabled | [bool](#bool) |  | OHADA: when true, show VAT selection on tickets (hidden by default for OHADA countries) |
+| isAccountingCodeSelectionEnabled | [bool](#bool) |  | when true, show the ticket accounting code on checkout (hidden by default). The chart of accounts is not fixed here; SYSCOHADA is the first one offered. |
 
 
 
