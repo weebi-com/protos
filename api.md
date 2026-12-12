@@ -748,7 +748,7 @@ a basket of several articles,  a basket cannot contain other baskets
 | designation | [string](#string) |  |  |
 | kind | [ArticleKindPb](#weebi-article-ArticleKindPb) |  |  |
 | status | [bool](#bool) |  |  |
-| codeShortcut | [int32](#int32) |  | **Deprecated.**  |
+| codeShortcut | [int32](#int32) |  | Integer technical code, distinct from barcodeEAN. |
 | creationDate | [string](#string) |  |  |
 | updateDate | [string](#string) |  |  |
 | statusUpdateDate | [string](#string) |  |  |
@@ -814,7 +814,7 @@ default type of article
 | designation | [string](#string) |  |  |
 | kind | [ArticleKindPb](#weebi-article-ArticleKindPb) |  |  |
 | status | [bool](#bool) |  |  |
-| codeShortcut | [int32](#int32) |  | **Deprecated.**  |
+| codeShortcut | [int32](#int32) |  | Integer technical code, distinct from barcodeEAN. |
 | creationDate | [string](#string) |  |  |
 | updateDate | [string](#string) |  |  |
 | statusUpdateDate | [string](#string) |  |  |
@@ -861,7 +861,7 @@ article uncountable / out of catalog, exemple : electricity bill (-) or grant (&
 | designation | [string](#string) |  |  |
 | kind | [ArticleKindPb](#weebi-article-ArticleKindPb) |  |  |
 | status | [bool](#bool) |  |  |
-| codeShortcut | [int32](#int32) |  | **Deprecated.**  |
+| codeShortcut | [int32](#int32) |  | Integer technical code, distinct from barcodeEAN. |
 | creationDate | [string](#string) |  |  |
 | updateDate | [string](#string) |  |  |
 | statusUpdateDate | [string](#string) |  |  |
